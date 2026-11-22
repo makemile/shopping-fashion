@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react";
-import { Product } from "./dataTypes";
+import { Product } from "@dataTypes";
 
 
 interface ProductsContextType {

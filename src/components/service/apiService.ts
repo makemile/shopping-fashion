@@ -1,6 +1,6 @@
 import axios from "axios";
-import { Data } from "../../types/dataTypes";
-import { URLAPI } from "../../utils/Api";
+import { Data } from "@app-types/dataTypes";
+import { URLAPI } from "@utils/Api";
 
 export const fetchProducts = async (): Promise<Data[]> => {
   try {

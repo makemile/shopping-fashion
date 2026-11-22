@@ -1,12 +1,12 @@
+import React, { useContext } from "react";
 import { useRoutes } from "react-router-dom";
-import { Home } from "../Pages/Home";
-import { MyAccount } from "../Pages/MyAccount";
-import { MyOrder } from "../Pages/MyOrder";
-import { MyOrders } from "../Pages/MyOrders";
-import { SignIn } from "../Pages/SignIn/SignIn";
-import { useContext } from "react";
-import { ShoppingCartContext } from "../context";
-import React from "react";
+import { Home } from "@pages/Home";
+import { MyAccount } from "@pages/MyAccount";
+import { MyOrder } from "@pages/MyOrder";
+import { MyOrders } from "@pages/MyOrders";
+import { SignIn } from "@pages/SignIn/SignIn";
+import { ShoppingCartContext } from "@context/index";
+
 
 export const AppRoutes = () => {
   const context = useContext(ShoppingCartContext);

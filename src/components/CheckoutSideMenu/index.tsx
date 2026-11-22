@@ -1,11 +1,10 @@
-import React, { useState } from "react";
+import React, { useState , useContext } from "react";
 import "./styles.css";
-import { useContext } from "react";
 import { NavLink } from "react-router-dom";
-import { ShoppingCartContext } from "../../context";
-import { OrderCard } from "../OrderCard";
-import { CloseCircle } from "../svg/CloseCircle";
-import { TotalPrice } from "../../utils";
+import { ShoppingCartContext } from "@context/index";
+import { OrderCard } from "@components/OrderCard";
+import { CloseCircle } from "@components/svg/CloseCircle";
+import { TotalPrice } from "@utils/index";
 
 export const CheckoutSideMenu = () => {
   const context = useContext(ShoppingCartContext);
@@ -108,7 +107,7 @@ console.log(loading ,'loading ')
             <button
               disabled={context.cartProducts.length === 0 || loading}
               onClick={() => {
-                HandleCheckout();
+                void HandleCheckout();
               }}
               /* Estilos de tu botón original + el estado disabled */
               className={`text-md rounded-md w-full h-11 transition-all ${

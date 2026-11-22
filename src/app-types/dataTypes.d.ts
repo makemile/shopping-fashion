@@ -1,4 +1,4 @@
-import { ContextType } from "./context";
+import { ContextType } from "@context/index";
 
 export interface Data {
   category: {
@@ -11,7 +11,7 @@ export interface Data {
   description: string;
   price: number;
   title: string;
-};
+}
 
 export interface Product {
   count: number;
@@ -24,24 +24,22 @@ export interface Product {
     image: string;
     name: string;
   };
-};
+}
 
-interface CardUIProps extends ContextType {
-    title: string;
-    images: string;
-    category: string;
-    price: number;
-    showProduct: (item: Product) => void;
-    item: Product;
-    id: number;
-  }
+export interface CardUIProps extends ContextType {
+  title: string;
+  images: string;
+  category: string;
+  price: number;
+  showProduct: (item: Product) => void;
+  item: Product;
+  id: number;
+}
 
-  export interface OrdersCardProps {
+export interface OrdersCardProps {
   count: number;
   price: number | string;
-  title: string
+  title: string;
 }
 
-export interface Sekeleton {
-  
-}
+export interface Sekeleton {}

@@ -1,22 +1,19 @@
-import { ShoppingCartProvider } from "../../context";
 import { BrowserRouter } from "react-router-dom";
-import { AppRoutes } from "../../routes";
+import { ShoppingCartProvider } from "@context";
+import { AppRoutes } from "@babel/core";
 import "../../App.css";
-import { CheckoutSideMenu } from "../../components/CheckoutSideMenu";
-import { initializeLocalStorage } from "../../utils/localStorageUtils";
-import { Header } from "../../components/Header/Header";
-
-
-
+import { CheckoutSideMenu } from "@components/CheckoutSideMenu";
+import { initializeLocalStorage } from "@utils/localStorageUtils";
+import { Header } from "@components/Header/Header";
 
 export const App = () => {
   initializeLocalStorage();
   return (
     <ShoppingCartProvider>
       <BrowserRouter>
-      <Header />
+        <Header />
         <AppRoutes />
-        <CheckoutSideMenu/>
+        <CheckoutSideMenu />
       </BrowserRouter>
     </ShoppingCartProvider>
   );

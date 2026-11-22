@@ -1,11 +1,11 @@
 import React, { useContext } from "react";
-import { defaultImages } from "../../images/default";
-import { CheckCircle } from "../svg/CheckCircle";
-import { FavoriteProduct } from "../svg/FavoriteProduct";
-import { PlusCircle } from "../svg/PlusCircle";
-import { Button } from "../ui/Button.js";
-import { CardUIProps, Product } from "../../types/dataTypes";
-import { ShoppingCartContext } from "../../context";
+import { defaultImages } from "@images/default";
+import { CheckCircle } from "@components/svg/CheckCircle";
+import { FavoriteProduct } from "@components/svg/FavoriteProduct";
+import { PlusCircle } from "@components/svg/PlusCircle";
+import { Button } from "@ui/Button.js";
+import { ShoppingCartContext } from "@context/index";
+import { CardUIProps, Product } from "@app-types/dataTypes";
 
 export const CardUI: React.FC<CardUIProps> = ({
   title,
@@ -34,10 +34,7 @@ export const CardUI: React.FC<CardUIProps> = ({
     context.setCartProducts([...context.cartProducts, productData]);
   };
   const CheckProduct = (id: number) => {
-    return (
-      cartProducts.filter((product: { id: number }) => product.id === id)
-        .length > 0
-    );
+    return cartProducts.some((product: { id: number }) => product.id === id);
   };
 
   const favoriteProduct = () => {

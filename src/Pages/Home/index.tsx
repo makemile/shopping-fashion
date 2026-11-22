@@ -1,13 +1,14 @@
-import "../../App.css";
-import { CardUI } from "../../components/CardProduct/CardUI";
-import { Layout } from "../../components/Layout";
-import { ProductDetail } from "../../components/ProductDetail";
-import { ShoppingCartContext } from "../../context";
-import { useContext } from "react";
+import React, { useContext } from "react";
 import { useParams } from "react-router-dom";
-import { InputForm } from "../../components/ui/InputForm.jsx";
-import { CardSkeleton } from "../../helper/Skeleton";
-import React from "react";
+import "../../App.css";
+import { CardUI } from "@components/CardProduct/CardUI";
+import { Layout } from "@components/Layout";
+import { ProductDetail } from "@components/ProductDetail";
+import { ShoppingCartContext } from "@context/index";
+import { InputForm } from "@components/ui/InputForm";
+import { CardSkeleton } from "@helper/Skeleton";
+
+
 
 export const Home = () => {
   const context = useContext(ShoppingCartContext);

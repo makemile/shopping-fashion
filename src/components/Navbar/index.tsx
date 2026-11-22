@@ -1,11 +1,11 @@
+import React, { useContext, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { ShoppingCartContext } from "../../context";
-import { ShoppingBag } from "../svg/ShoppingBag";
-import { useContext, useState } from "react";
-import { BurgerNav } from "../svg/BurgerNav";
-import { Button } from "../ui/Button.jsx";
-import { CloseCircle } from "../svg/CloseCircle";
-import React from "react";
+import { ShoppingCartContext } from "@context/index";
+import { ShoppingBag } from "@components/svg/ShoppingBag";
+import { BurgerNav } from "@components/svg/BurgerNav.js";
+import { Button } from "@components/ui/Button";
+import { CloseCircle } from "@components/svg/CloseCircle";
+
 
 const NavLinks = () => {
   const context = useContext(ShoppingCartContext);

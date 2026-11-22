@@ -1,5 +1,1 @@
-import { InputForm } from "./InputForm";
-
-export {
-    InputForm
-}
+export {InputForm} from "@/InputForm";

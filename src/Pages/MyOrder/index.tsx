@@ -1,10 +1,9 @@
-import { useContext } from "react";
-import { Layout } from "../../components/Layout";
-import { ArrowLeft } from "../../components/svg/ArrowLeft";
 import { Link } from "react-router-dom";
-import React from "react";
-import { ShoppingCartContext } from "../../context";
-import { OrderCard } from "../../components/OrderCard";
+import React, { useContext } from "react";
+import { Layout } from "@components/Layout";
+import { ArrowLeft } from "@components/svg/ArrowLeft";
+import { ShoppingCartContext } from "@context/index";
+import { OrderCard } from "@components/OrderCard";
 
 export const MyOrder = () => {
   const context = useContext(ShoppingCartContext);
@@ -19,15 +18,17 @@ export const MyOrder = () => {
         <Link to={"/my-orders"} className="cursor-pointer">
           <ArrowLeft fillcolor="transparent" />
         </Link>
-       <div className="">
-       <h3 className="text-2xl">Your Orders</h3> 
-        
-        <p>Check the status of recent orders, manage returns, and
-        discover similar products.</p>
-       </div>
+        <div className="">
+          <h3 className="text-2xl">Your Orders</h3>
+
+          <p>
+            Check the status of recent orders, manage returns, and discover
+            similar products.
+          </p>
+        </div>
       </div>
       <div className="flex flex-col max-w-full">
-        {context.order?.[index]?.product.map((product:Array<[]>) => (
+        {context.order?.[index]?.product.map((product: Array<[]>) => (
           <OrderCard
             key={product.id}
             title={product.title}

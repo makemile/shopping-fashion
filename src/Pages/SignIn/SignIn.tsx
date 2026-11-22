@@ -1,12 +1,12 @@
-import { ref } from "../../components/ui/InputForm.jsx";
-import { useForm } from "react-hook-form";
-import { Layout } from "../../components/Layout/index.js";
-import { InputForm } from "../../components/ui/index.js";
-import { useContext, useState } from "react";
-import { ShoppingCartContext } from "../../context/index.js";
+import React, { useContext, useState } from "react";
+import { ref } from "@components/ui/InputForm.js";
 import { Navigate } from "react-router-dom";
-import { Button } from "../../components/ui/Button.jsx";
-import React from "react";
+import { useForm } from "react-hook-form";
+import { Layout } from "@components/Layout/index.js";
+import { InputForm } from "@components/ui/index.js";
+import { ShoppingCartContext } from "@context/index.js";
+import { Button } from "@components/ui/Button.js";
+
 
 export const SignIn = () => {
   const context = useContext(ShoppingCartContext);

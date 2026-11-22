@@ -1,9 +1,9 @@
 import React, { useState, useEffect, ReactNode } from "react";
-import { useDebounce } from "../hooks";
-import { initializeLocalStorage } from "../utils/localStorageUtils";
-import { ContextType } from "../types/context";
-import { fetchProducts } from "../components/service/apiService";
-import { Data, Product } from "../types/dataTypes";
+import { useDebounce } from "@hooks/index";
+import { initializeLocalStorage } from "@utils/localStorageUtils";
+import { ContextType } from "@app-types/context";
+import { fetchProducts } from "@components/service/apiService";
+import { Data, Product } from "@app-types/dataTypes";
 
 export const ShoppingCartContext = React.createContext<ContextType | undefined>(
   undefined,

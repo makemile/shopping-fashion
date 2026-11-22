@@ -1,8 +1,7 @@
-import React from "react";
-import { ShoppingCartContext } from "../../context";
-import { ArrowLeft } from "../svg/ArrowLeft";
-import { useContext } from "react";
+import React, { useContext } from "react";
 import './styles.css';
+import { ShoppingCartContext } from "@context/index";
+import { ArrowLeft } from "@components/svg/ArrowLeft";
 
 export const ProductDetail = () => {
   const context = useContext(ShoppingCartContext);

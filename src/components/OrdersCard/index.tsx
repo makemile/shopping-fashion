@@ -1,8 +1,9 @@
 import React from "react";
-import { currentDate } from "../../utils";
-import { Calendar } from "../svg/Calendar";
-import { ShoppingBag } from "../svg/ShoppingBag";
-import { OrdersCardProps } from "../../types/dataTypes";
+import { currentDate } from "@utils/index";
+import { Calendar } from "@components/svg/Calendar";
+import { ShoppingBag } from "@components/svg/ShoppingBag";
+import { OrdersCardProps } from "@app-types/dataTypes";
+
 export const OrdersCard = ({ count, price, title }: OrdersCardProps) => {
   return (
     <div className="flex items-center px-12 py-3 border justify-center border-grey rounded-lg w-full h-auto">

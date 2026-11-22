@@ -1,16 +1,15 @@
-import { useContext } from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
-import { Layout } from "../../components/Layout";
-import { ShoppingCartContext } from "../../context";
-import { OrdersCard } from "../../components/OrdersCard";
-import React from "react";
+import { Layout } from "@components/Layout";
+import { ShoppingCartContext } from "@context/index";
+import { OrdersCard } from "@components/OrdersCard";
+
 
 export const MyOrders = () => {
   const context = useContext(ShoppingCartContext);
   if (!context) return null;
   return (
-    <>
-      <Layout>
+    <Layout>
         <h6>Consulta tus pedidos recientes y su estado.</h6>
         {context.cartProducts?.map((order, index) => (
           <Link key={index} to={`/my-orders/${index}`}>
@@ -22,6 +21,5 @@ export const MyOrders = () => {
           </Link>
         ))}
       </Layout>
-    </>
   );
 };
