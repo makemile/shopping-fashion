@@ -1,5 +1,5 @@
 import { BrowserRouter } from "react-router-dom";
-import { ShoppingCartProvider } from "@context";
+import { ShoppingCartProvider } from "@context/index";
 import { AppRoutes } from "@babel/core";
 import "../../App.css";
 import { CheckoutSideMenu } from "@components/CheckoutSideMenu";
