@@ -7,6 +7,7 @@ export const Button: React.FC<ButtonProps> = ({
   type,
   className,
   disabled = false,
+  ...props
 }) => {
   return (
     <button
@@ -14,6 +15,7 @@ export const Button: React.FC<ButtonProps> = ({
       onClick={onClick}
       className={`flex items-center w-full btn-w h-11 text-white bg-black gap-1 rounded-md ${className}`}
       disabled={disabled}
+      {...props}
     >
       {children}
     </button>
