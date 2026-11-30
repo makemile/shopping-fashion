@@ -8,7 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@components": path.resolve(__dirname, "./src/components"),
-      "@pages": path.resolve(__dirname, "./src/pages"),
+      "@Pages": path.resolve(__dirname, "./src/Pages"),
       "@utils": path.resolve(__dirname, "./src/utils"),
       "@svg": path.resolve(__dirname, "./src/components/svg"),
       "@ui": path.resolve(__dirname, "./src/components/ui"),
