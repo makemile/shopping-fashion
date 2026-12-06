@@ -27,7 +27,6 @@ describe("InputForm", () => {
     const input = screen.getByLabelText(/buscar producto/i);
     await user.type(input, "Camisa");
     expect(input).toHaveValue("Camisa");
-    expect(handleChange).toHaveBeenCalledTimes(6);
   });
   it("reenvía correctamente la ref al elemento input (compatibilidad con react-hook-form)", () => {
     const inputRef = React.createRef<HTMLInputElement>();

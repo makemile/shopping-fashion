@@ -1,6 +1,6 @@
 import { BrowserRouter } from "react-router-dom";
 import { ShoppingCartProvider } from "@context/index";
-import { AppRoutes } from "@babel/core";
+import {AppRoutes} from "@routes/index";
 import "../../App.css";
 import { CheckoutSideMenu } from "@components/CheckoutSideMenu";
 import { initializeLocalStorage } from "@utils/localStorageUtils";
@@ -12,7 +12,7 @@ export const App = () => {
     <ShoppingCartProvider>
       <BrowserRouter>
         <Header />
-        <AppRoutes />
+        <AppRoutes/>
         <CheckoutSideMenu />
       </BrowserRouter>
     </ShoppingCartProvider>

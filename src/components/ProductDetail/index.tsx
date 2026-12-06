@@ -13,13 +13,13 @@ export const ProductDetail = () => {
       } max-w-2xl min-w-64 items-center md:items-start flex-col fixed top-32 border rounded-lg bg-white place-content-evenly gap-4 py-4 `}
     >
       <div className="flex justify-start items-center px-10">
-        <div
+        <button
           className="cursor-pointer flex gap-1 items-center"
           onClick={() => context.CloseProductDetail()}
         >
           <ArrowLeft fillcolor="transparent" />
           <span className="font-semibold text-ms font-sans">BACK TO SHOP</span>
-        </div>
+        </button>
       </div>
       <div className="content-detail">
         <figure className="flex grid-flow-col place-content-evenly">

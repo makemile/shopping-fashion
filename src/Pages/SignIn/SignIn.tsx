@@ -1,9 +1,8 @@
 import React, { useContext, useState } from "react";
-import { ref } from "@components/ui/InputForm.js";
 import { Navigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { Layout } from "@components/Layout/index.js";
-import { InputForm } from "@components/ui/index.js";
+import { ref, InputForm } from "@components/ui/InputForm.js";
 import { ShoppingCartContext } from "@context/index.js";
 import { Button } from "@components/ui/Button.js";
 

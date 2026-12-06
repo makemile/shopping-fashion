@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 
-export const useDebounce = (search: string, p0: number, { value, delay }) => {
-  const [debouncedValue, setDebouncedValue] = useState(value);
+export const useDebounce = (search: string,  delay:number) => {
+  const [debouncedValue, setDebouncedValue] = useState(search);
 
   useEffect(() => {
     const handler = setTimeout(() => {
-      setDebouncedValue(value);
+      setDebouncedValue(search);
     }, delay);
 
     return () => {
       clearTimeout(handler);
     };
-  }, [value, delay]);
+  }, [search, delay]);
 
   return debouncedValue;
 };

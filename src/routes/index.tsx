@@ -7,7 +7,6 @@ import { MyOrders } from "../Pages/MyOrders";
 import { SignIn } from "../Pages/SignIn/SignIn";
 import { ShoppingCartContext } from "@context/index";
 
-
 export const AppRoutes = () => {
   const context = useContext(ShoppingCartContext);
   if (!context) return null;
