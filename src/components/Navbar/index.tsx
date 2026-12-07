@@ -1,14 +1,21 @@
-import React, { useContext, useState } from "react";
-import { NavLink } from "react-router-dom";
+"use client"
+import { useContext, useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ShoppingCartContext } from "@context/index";
 import { ShoppingBag } from "@components/svg/ShoppingBag";
-import { BurgerNav } from "@components/svg/BurgerNav.js";
+import { BurgerNav } from "@components/svg/BurgerNav";
 import { Button } from "@components/ui/Button";
 import { CloseCircle } from "@components/svg/CloseCircle";
 
-
 const NavLinks = () => {
   const context = useContext(ShoppingCartContext);
+   const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+  const pathname = usePathname();
   if (!context) return null;
   const openCart = (event: any) => {
     event.stopPropagation();
@@ -16,11 +23,17 @@ const NavLinks = () => {
     context.openCheckoutSideMenu();
   };
 
-  const signOut = localStorage.getItem("sign-out") ?? "false";
+  const signOut = isClient
+    ? (localStorage.getItem("sign-out") ?? "false")
+    : "false";
   const parsedSignOut = JSON.parse(signOut);
   const isUserSignOut = context.signOut || parsedSignOut;
-  const account = localStorage.getItem("account") ?? "{}";
+
+  const account = isClient
+    ? (localStorage.getItem("account") ?? "{}")
+    : "{}";
   const formValues = JSON.parse(account);
+
 
   const handleSignOut = () => {
     const stringifiedSignOut = JSON.stringify(true);
@@ -28,20 +41,22 @@ const NavLinks = () => {
     context.setSignOut(true);
   };
 
-  const getNavLinkStyle = ({ isActive }: any) =>
-    isActive ? { textDecoration: "underline", textUnderlineOffset: "4px" } : {};
+  const getNavLinkStyle = (href: string) =>
+    pathname === href
+      ? { textDecoration: "underline", textUnderlineOffset: "4px" }
+      : {};
 
   const renderView = () => {
     if (isUserSignOut) {
       return (
         <li className="list-none">
-          <NavLink
-            to="/sign-in"
+          <Link
+            href="/sign-in"
             onClick={() => handleSignOut()}
-            style={getNavLinkStyle}
+            style={getNavLinkStyle("/")}
           >
             Sign out
-          </NavLink>
+          </Link>
         </li>
       );
     } else {
@@ -49,23 +64,23 @@ const NavLinks = () => {
         <div className="flex gap-5 items-center">
           <li className="text-white list-none">{formValues.email}</li>
           <li className="list-none">
-            <NavLink to="/my-orders" style={getNavLinkStyle}>
+            <Link href="/my-orders" style={getNavLinkStyle("/my-orders")}>
               My Orders
-            </NavLink>
+            </Link>
           </li>
           <li className="list-none">
-            <NavLink to="my-account" style={getNavLinkStyle}>
+            <Link href="my-account" style={getNavLinkStyle("/my-account")}>
               My Account
-            </NavLink>
+            </Link>
           </li>
           <li className="list-none">
-            <NavLink
-              to="/sign-in"
-              style={getNavLinkStyle}
+            <Link
+              href="/sign-in"
+              style={getNavLinkStyle("/sign-in")}
               onClick={() => handleSignOut()}
             >
               Sign out
-            </NavLink>
+            </Link>
           </li>
         </div>
       );
@@ -73,29 +88,29 @@ const NavLinks = () => {
   };
   return (
     <>
-      <NavLink to="/" style={getNavLinkStyle}>
+      <Link href="/" style={getNavLinkStyle("/")}>
         All
-      </NavLink>
+      </Link>
 
-      <NavLink to="/clothes" style={getNavLinkStyle}>
+      <Link href="/clothes" style={getNavLinkStyle("/clothes")}>
         Clothes
-      </NavLink>
+      </Link>
 
-      <NavLink to="/electronics" style={getNavLinkStyle}>
+      <Link href="/electronics" style={getNavLinkStyle("/electronics")}>
         Electronics
-      </NavLink>
+      </Link>
 
-      <NavLink to="/furniture" style={getNavLinkStyle}>
+      <Link href="/furniture" style={getNavLinkStyle("/furniture")}>
         Furnitures
-      </NavLink>
+      </Link>
 
-      <NavLink to="/miscellaneous" style={getNavLinkStyle}>
+      <Link href="/miscellaneous" style={getNavLinkStyle("/miscellaneous")}>
         Miscellaneous
-      </NavLink>
+      </Link>
 
-      <NavLink to="/shoes" style={getNavLinkStyle}>
+      <Link href="/shoes" style={getNavLinkStyle("/shoes")}>
         Shoes
-      </NavLink>
+      </Link>
 
       <div>{renderView()}</div>
       <li className="list-none">
@@ -125,9 +140,9 @@ export const Navbar = () => {
   return (
     <>
       <nav className="flex w-full justify-between items-center">
-        <NavLink to="/" className="font-bold">
+        <Link href="/" className="font-bold">
           SHOPI
-        </NavLink>
+        </Link>
         <div className="hidden gap-3 md:flex items-center">
           <NavLinks />
         </div>

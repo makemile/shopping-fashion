@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { render, screen } from "../../test/test-utils";
 import { CardUI } from "./CardUI";
-import React from "react";
 
 describe("CardUI (Integración con ShoppingCartContext)", () => {
   const mockProduct = {

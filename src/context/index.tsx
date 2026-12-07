@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect, ReactNode } from "react";
 import { useDebounce } from "@hooks/index";
 import { initializeLocalStorage } from "@utils/localStorageUtils";
@@ -9,7 +10,7 @@ export const ShoppingCartContext = React.createContext<ContextType | undefined>(
   undefined,
 );
 
-initializeLocalStorage();
+
 export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
@@ -28,6 +29,10 @@ export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
   const [search, setSearch] = useState("");
   const [filterItem, setFilterItem] = useState<Data[]>([]);
   const debouncedSearch = useDebounce(search, 500);
+
+   useEffect(() => {
+    initializeLocalStorage(); 
+  }, []);
 
   useEffect(() => {
     if (debouncedSearch?.length > 0) {

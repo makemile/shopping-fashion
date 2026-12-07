@@ -3,7 +3,7 @@ import { defaultImages } from "@images/default";
 import { CheckCircle } from "@components/svg/CheckCircle";
 import { FavoriteProduct } from "@components/svg/FavoriteProduct";
 import { PlusCircle } from "@components/svg/PlusCircle";
-import { Button } from "@ui/Button.js";
+import { Button } from "@components/ui/Button";
 import { ShoppingCartContext } from "@context/index";
 import { CardUIProps, Product } from "@app-types/dataTypes";
 

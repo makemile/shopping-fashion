@@ -1,0 +1,30 @@
+import React from "react";
+import type { Metadata } from "next";
+import "../index.css";
+import "../App.css";
+import { ShoppingCartProvider } from "@context/index";
+import { Header } from "@components/Header/Header";
+import { CheckoutSideMenu } from "@components/CheckoutSideMenu";
+
+export const metadata: Metadata = {
+  title: "Shopping Fashion",
+  description: "Ecommerce donde podrás hacer tus compras online",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es">
+      <body>
+        <ShoppingCartProvider>
+          <Header />
+          {children}
+          <CheckoutSideMenu />
+        </ShoppingCartProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,6 +1,7 @@
-import React, { useState , useContext } from "react";
+"use client"
+import { useState , useContext } from "react";
 import "./styles.css";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
 import { ShoppingCartContext } from "@context/index";
 import { OrderCard } from "@components/OrderCard";
 import { CloseCircle } from "@components/svg/CloseCircle";
@@ -86,11 +87,11 @@ console.log(loading ,'loading ')
       </div>
       <hr className="h-px my-2 bg-gray-200 border-0 dark:bg-gray-700" />
       {context.signOut ? (
-        <NavLink to={"sign-in"} className="flex justify-center p-4">
+        <Link href={"sign-in"} className="flex justify-center p-4">
           <button className="bg-black text-md text-white rounded-md w-full h-11">
             Please Login
           </button>
-        </NavLink>
+        </Link>
       ) : (
         <div className="relative group flex flex-col py-3.5 px-2">
           {/* TOOLTIP: Solo si el carrito está vacío */}
@@ -100,8 +101,8 @@ console.log(loading ,'loading ')
             </span>
           )}
 
-          <NavLink
-            to={"/my-orders/last"}
+          <Link
+            href={"/my-orders/last"}
             className={`flex justify-center w-full ${(context.cartProducts.length === 0 || loading) ? "pointer-events-none" : ""}`}
           >
             <button
@@ -147,7 +148,7 @@ console.log(loading ,'loading ')
                 <span className="text-md font-medium">Checkout</span>
               )}
             </button>
-          </NavLink>
+          </Link>
         </div>
       )}
     </aside>

@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
-import React, { useContext } from "react";
+
+import { useContext } from "react";
 import { Layout } from "@components/Layout";
 import { ArrowLeft } from "@components/svg/ArrowLeft";
 import { ShoppingCartContext } from "@context/index";
 import { OrderCard } from "@components/OrderCard";
+import Link from "next/link";
 
 export const MyOrder = () => {
   const context = useContext(ShoppingCartContext);
@@ -15,7 +16,7 @@ export const MyOrder = () => {
   return (
     <Layout>
       <div className="flex justify-between items-start max-w-full gap-2">
-        <Link to={"/my-orders"} className="cursor-pointer">
+        <Link href={"/my-orders"} className="cursor-pointer">
           <ArrowLeft fillcolor="transparent" />
         </Link>
         <div className="">

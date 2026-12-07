@@ -1,13 +1,12 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
 
-export const NavItem = ({ to, children, activeStyle }:any) => {
+export const NavItem = ({ to, children, activeStyle }: any) => {
   return (
-    <NavLink
-      to={to}
+    <Link
+      href={to}
       className={({ isActive }) => (isActive ? activeStyle : undefined)}
     >
       {children}
-    </NavLink>
+    </Link>
   );
 };
