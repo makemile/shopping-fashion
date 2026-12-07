@@ -16,10 +16,10 @@ const NavLinks = () => {
     context.openCheckoutSideMenu();
   };
 
-  const signOut = localStorage.getItem("sign-out") ?? "";
+  const signOut = localStorage.getItem("sign-out") ?? "false";
   const parsedSignOut = JSON.parse(signOut);
   const isUserSignOut = context.signOut || parsedSignOut;
-  const account = localStorage.getItem("account") ?? "";
+  const account = localStorage.getItem("account") ?? "{}";
   const formValues = JSON.parse(account);
 
   const handleSignOut = () => {
