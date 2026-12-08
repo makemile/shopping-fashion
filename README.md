@@ -10,14 +10,14 @@
 - 🛠️ **Gestión de Cuenta de Usuario**
 - 🔒 **Sistema de Autenticación**
 - 💾 **Almacenamiento en LocalStorage**
-- ⚡ **Enrutamiento con App Router (Next.js 14)**
+- ⚡ **Enrutamiento con App Router (Next.js 16)**
 
 ## Build with
 
 | Tecnología | Descripción |
 | :--- | :--- |
-| ▲ **Next.js 14** | Framework de React con App Router y renderizado híbrido |
-| ⚛️ **React 18** | Biblioteca para construir UI |
+| ▲ **Next.js 16** | Framework de React con App Router y renderizado híbrido |
+| ⚛️ **React 19** | Biblioteca para construir UI |
 | 🔷 **TypeScript** | Tipado estático para mayor seguridad y escalabilidad |
 | 🎨 **Tailwind CSS** | Framework CSS para diseño moderno |
 | 🧪 **Vitest** | Framework de pruebas unitarias e integración |
