@@ -1,16 +1,15 @@
+"use client";
 import React, { useContext, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { Layout } from "@components/Layout/index.js";
-import { ref, InputForm } from "@components/ui/InputForm.js";
-import { ShoppingCartContext } from "@context/index.js";
-import { Button } from "@components/ui/Button.js";
-
+import { Layout } from "@components/Layout";
+import { InputForm } from "@components/ui/InputForm";
+import { ShoppingCartContext } from "@context/index";
+import { Button } from "@components/ui/Button";
 
 export const SignIn = () => {
+  const router = useRouter();
   const context = useContext(ShoppingCartContext);
-  if (!context) return null;
-  const [redirectToHome, setRedirectToHome] = useState(false);
   const [view, setView] = useState("user-info");
 
   const {
@@ -19,31 +18,26 @@ export const SignIn = () => {
     formState: { errors },
   } = useForm();
 
-  const account = localStorage.getItem("account") ?? "";
+  if (!context) return null;
 
-  const parsedAccount = JSON.stringify(account);
-
+  const account =
+    typeof window !== "undefined"
+      ? (localStorage.getItem("account") ?? "{}")
+      : "{}";
   const formValues = JSON.parse(account);
 
-  const isAccountLocalStorage = parsedAccount
-    ? Object.keys(parsedAccount).length === 0
-    : true;
+  const isAccountLocalStorage = Object.keys(formValues).length === 0;
   const isAccountLocalState = context.account
-    ? Object.keys(account).length === 0 ||
-      Object.keys(account).length === undefined
+    ? Object.keys(context.account).length === 0
     : true;
-  const isUserAccount = !isAccountLocalStorage || isAccountLocalState;
+  const isUserAccount = !isAccountLocalStorage || !isAccountLocalState;
 
   const handleSignIn = () => {
     const stringifiedSignOut = JSON.stringify(false);
     localStorage.setItem("sign-out", stringifiedSignOut);
     context.setSignOut(false);
-    setRedirectToHome(true);
+    router.replace("/");
   };
-
-  if (redirectToHome) {
-    return <Navigate replace to={"/"} />;
-  }
 
   const renderCreateUserInfo = () => {
     const onSubmit = (data: any) => {
@@ -71,7 +65,7 @@ export const SignIn = () => {
               className="w-full"
               required
             />
-            {errors?.name?.message?.toString()}
+            {typeof errors?.name?.message === "string" && errors.name.message}
           </div>
 
           <div className="mt-2">
@@ -84,7 +78,7 @@ export const SignIn = () => {
               className="w-full"
               required
             />
-            {errors?.email?.message?.toString()}
+            {typeof errors?.email?.message === "string" && errors.email.message}
           </div>
 
           <div className="mt-2">
@@ -97,7 +91,8 @@ export const SignIn = () => {
               className="w-full"
               required
             />
-            {errors?.password?.message?.toString()}
+            {typeof errors?.password?.message === "string" &&
+              errors.password.message}
           </div>
 
           <div className="pt-3">
@@ -125,26 +120,20 @@ export const SignIn = () => {
                 label="Email address"
                 type="email"
                 id="email"
-                ref={ref}
                 defaultValue={formValues.email}
-                // {...register("email", { required: "email is required" })}
                 placeholder="you@example.com"
                 className="w-full"
               />
-              {/* {errors?.email?.message} */}
             </div>
             <div className="mt-2">
               <InputForm
                 label="Password"
                 type="password"
                 id="password"
-                ref={ref}
                 defaultValue={formValues.password}
-                // {...register("password", { required: "password is required" })}
                 placeholder="••••••••"
                 className="w-full"
               />
-              {/* {errors?.password?.message} */}
             </div>
             <div className="text-sm flex justify-end">
               <a className="font-semibold text-black hover:text-slate-400">
@@ -154,7 +143,7 @@ export const SignIn = () => {
             <div className="flex justify-center">
               <Button
                 onClick={() => handleSignIn()}
-                type="submit"
+                type="button"
                 disabled={!isUserAccount}
                 className="justify-center"
               >
@@ -165,7 +154,7 @@ export const SignIn = () => {
         </div>
         <div className="flex justify-center">
           <Button
-            type="submit"
+            type="button"
             onClick={() => setView("create-user-info")}
             disabled={!isUserAccount}
             className="justify-center"
@@ -176,7 +165,9 @@ export const SignIn = () => {
       </div>
     );
   };
+
   const renderView = () =>
     view === "create-user-info" ? renderCreateUserInfo() : renderLogin();
+
   return <Layout>{renderView()}</Layout>;
 };
