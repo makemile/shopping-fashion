@@ -34,33 +34,34 @@ export const Home = () => {
       );
 
       if (filtered?.length) {
-        return filtered.map((item) => (
+               return filtered.map((item) => (
           <CardUI
             key={item.id}
             id={item.id}
             title={item.title}
-            images={item.images[0]}
-            category={item.category.name}
+            images={item.images?.[0] ?? ""}
+            category={item.category?.name ?? "General"}
             price={item.price}
             showProduct={showProduct}
             item={item}
           />
         ));
+
       } else {
         return <div>There are nothing to see</div>;
       }
     } else {
       return context.filterItem?.map((item) => (
-        <CardUI
-          key={item.id}
-          id={item.id}
-          title={item.title}
-          images={item.images[0]}
-          category={item.category.name}
-          price={item.price}
-          showProduct={showProduct}
-          item={item}
-        />
+         <CardUI
+            key={item.id}
+            id={item.id}
+            title={item.title}
+            images={item.images?.[0] ?? ""}
+            category={item.category?.name ?? "General"}
+            price={item.price}
+            showProduct={showProduct}
+            item={item}
+          />
       ));
     }
   };

@@ -63,18 +63,21 @@ export const CardUI: React.FC<CardUIProps> = ({
           {title}
         </span>
 
-        <img
-          src={images}
+               <img
+          src={images || (typeof defaultImages === "string" ? defaultImages : (defaultImages as any)?.src)}
           alt={title}
           className="w-full h-auto object-cover rounded-t-lg"
           referrerPolicy="no-referrer"
           onError={({ currentTarget }) => {
             currentTarget.onerror = null;
-            currentTarget.src = defaultImages;
+            currentTarget.src =
+              typeof defaultImages === "string"
+                ? defaultImages
+                : (defaultImages as any)?.src;
           }}
           loading="lazy"
-          fetchPriority="high"
         />
+
 
         {CheckProduct(id)}
         {favoriteProduct()}
