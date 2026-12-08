@@ -1,4 +1,8 @@
-export const CheckCircle = ({fillColor}) => {
+export const CheckCircle = ({
+  fillColor = "transparent",
+}: {
+  fillColor?: string;
+}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -7,6 +11,7 @@ export const CheckCircle = ({fillColor}) => {
       height="25"
       stroke="currentColor"
       className=" text-green-700"
+      aria-hidden="true"
     >
       <path
         d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"

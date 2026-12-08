@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, ReactNode } from "react";
+import React, { useState, useEffect, useMemo, ReactNode } from "react";
 import { useDebounce } from "@hooks/index";
 import { initializeLocalStorage } from "@utils/localStorageUtils";
 import { ContextType } from "@app-types/context";
@@ -9,7 +9,6 @@ import { Data, Product } from "@app-types/dataTypes";
 export const ShoppingCartContext = React.createContext<ContextType | undefined>(
   undefined,
 );
-
 
 export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
   children,
@@ -30,8 +29,8 @@ export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
   const [filterItem, setFilterItem] = useState<Data[]>([]);
   const debouncedSearch = useDebounce(search, 500);
 
-   useEffect(() => {
-    initializeLocalStorage(); 
+  useEffect(() => {
+    initializeLocalStorage();
   }, []);
 
   useEffect(() => {
@@ -61,44 +60,62 @@ export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
         setLoading(false);
       }
     }
-    fetchAPI();
+    void fetchAPI();
   }, []);
 
   const openProductDetail = () => setIsProductDetailOpen(true);
   const CloseProductDetail = () => setIsProductDetailOpen(false);
   const openCheckoutSideMenu = () => setIsCheckoutSideMenuOpen(true);
   const CloseCheckoutSideMenu = () => setIsCheckoutSideMenuOpen(false);
-
+  const contextValue = useMemo(
+    () => ({
+      count,
+      setCount,
+      openProductDetail,
+      CloseProductDetail,
+      isProductDetailOpen,
+      productToShow,
+      setProductToShow,
+      cartProducts,
+      setCartProducts,
+      isCheckoutSideMenuOpen,
+      openCheckoutSideMenu,
+      CloseCheckoutSideMenu,
+      order,
+      setOrder,
+      data,
+      setData,
+      setItems: setData,
+      loading,
+      setLoading,
+      search,
+      setSearch,
+      filterItem,
+      setFilterItem,
+      debouncedSearch,
+      account,
+      setAccount,
+      signOut,
+      setSignOut,
+    }),
+    [
+      count,
+      isProductDetailOpen,
+      productToShow,
+      cartProducts,
+      isCheckoutSideMenuOpen,
+      order,
+      data,
+      loading,
+      search,
+      filterItem,
+      debouncedSearch,
+      account,
+      signOut,
+    ],
+  );
   return (
-    <ShoppingCartContext.Provider
-      value={{
-        count,
-        setCount,
-        openProductDetail,
-        CloseProductDetail,
-        isProductDetailOpen,
-        productToShow,
-        setProductToShow,
-        cartProducts,
-        setCartProducts,
-        isCheckoutSideMenuOpen,
-        openCheckoutSideMenu,
-        CloseCheckoutSideMenu,
-        order,
-        setOrder,
-        data,
-        loading,
-        setData,
-        search,
-        setSearch,
-        filterItem,
-        debouncedSearch,
-        account,
-        setAccount,
-        signOut,
-        setSignOut,
-      }}
-    >
+    <ShoppingCartContext.Provider value={contextValue}>
       {children}
     </ShoppingCartContext.Provider>
   );

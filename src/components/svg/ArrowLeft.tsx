@@ -1,8 +1,13 @@
 import React from "react";
 
-export const ArrowLeft = ({fillcolor}) => {
+export const ArrowLeft = ({
+  fillcolor = "transparent",
+}: {
+  fillcolor?: string;
+}) => {
   return (
     <svg
+      aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill={fillcolor}
       width="25"
@@ -10,9 +15,7 @@ export const ArrowLeft = ({fillcolor}) => {
       stroke="currentColor"
       className="cursor-pointer"
     >
-      <path
-        d="m11.25 9-3 3m0 0 3 3m-3-3h7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-      />
+      <path d="m11.25 9-3 3m0 0 3 3m-3-3h7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
     </svg>
   );
 };

@@ -14,6 +14,7 @@ export interface Data {
 }
 
 export interface Product {
+  reduce(arg0: (sum: any, product: any) => any, arg1: number): unknown;
   count: number;
   id: number;
   title: string;

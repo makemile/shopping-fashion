@@ -98,9 +98,6 @@ export const CardUI: React.FC<CardUIProps> = ({
               event.stopPropagation();
               addProductsToCart(event, item);
             }}
-            onKeyDown={(event: React.MouseEvent<HTMLButtonElement>) => {
-              return event.stopPropagation();
-            }}
             className="justify-center focus:outline-none focus:ring-2 focus:ring-black"
             type="button"
           >
