@@ -74,7 +74,7 @@ export const CheckoutSideMenu = () => {
             id={product.id}
             title={product.title}
             price={product.price}
-            images={product.images[0]}
+            images={product.images?.[0] ?? ""}
             HandleDelete={HandleDelete}
           />
         ))}
