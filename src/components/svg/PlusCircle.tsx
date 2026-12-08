@@ -1,4 +1,4 @@
-export const PlusCircle = ({fillColor}) => {
+export const PlusCircle = ({fillColor="transparent"}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -8,6 +8,7 @@ export const PlusCircle = ({fillColor}) => {
       height="25"
       stroke="currentColor"
       className="size-7 text-white"
+      aria-hidden="true"
     >
       <path
         strokeLinecap="round"

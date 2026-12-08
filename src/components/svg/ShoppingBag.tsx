@@ -1,8 +1,9 @@
-export const ShoppingBag = ({ fillColor }) => {
+export const ShoppingBag = ({ fillColor="transparent" }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill={fillColor}
+      aria-hidden={"true"}
        width="25"
       height="25"
       stroke="currentColor"

@@ -26,7 +26,7 @@ export const ProductDetail = () => {
           {context.productToShow.images && (
             <img
               className="w-auto md:w-90 h-80  rounded-lg cursor-zoom-in transition-transform duration-300 hover:scale-110"
-              src={context.productToShow.images[0]}
+              src={context.productToShow.images?.[0] ?? ""}
               alt={context.productToShow.title}
             />
           )}

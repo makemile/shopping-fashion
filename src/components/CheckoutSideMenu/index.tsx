@@ -1,10 +1,10 @@
-import React, { useState , useContext } from "react";
+"use client";
+import { useState, useContext } from "react";
 import "./styles.css";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
 import { ShoppingCartContext } from "@context/index";
 import { OrderCard } from "@components/OrderCard";
 import { CloseCircle } from "@components/svg/CloseCircle";
-import { TotalPrice } from "@utils/index";
 
 export const CheckoutSideMenu = () => {
   const context = useContext(ShoppingCartContext);
@@ -18,16 +18,16 @@ export const CheckoutSideMenu = () => {
     context.setCartProducts(filterProducts);
     context.setCount(context.count - 1);
   };
+
   const HandleCheckout = async () => {
     setLoading(true);
-    const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
     try {
       const response = await fetch(`${API_URL}/create-payment-intent`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-
         body: JSON.stringify({
           items: context.cartProducts.map((p) => ({
             id: p?.id,
@@ -48,7 +48,7 @@ export const CheckoutSideMenu = () => {
       setLoading(false);
     }
   };
-console.log(loading ,'loading ')
+
   return (
     <aside
       className={`${
@@ -57,12 +57,14 @@ console.log(loading ,'loading ')
     >
       <div className="flex justify-between items-center py-6 px-2 pl-6 pr-1.2">
         <h2 className="font-medium text-xl">My Orders</h2>
-        <div
+        <button
+          type="button"
+          aria-label="Close checkout menu"
           className="cursor-pointer"
           onClick={() => context.CloseCheckoutSideMenu()}
         >
           <CloseCircle className="text-xl cursor-pointer" fillColor="white" />
-        </div>
+        </button>
       </div>
       <hr className="h-px my-2 bg-gray-200 border-0 dark:bg-gray-700" />
       <div className="overflow-y-auto flex-1">
@@ -72,7 +74,7 @@ console.log(loading ,'loading ')
             id={product.id}
             title={product.title}
             price={product.price}
-            images={product.images[0]}
+            images={product.images?.[0] ?? ""}
             HandleDelete={HandleDelete}
           />
         ))}
@@ -81,49 +83,53 @@ console.log(loading ,'loading ')
       <div className="px-2.5 py-1">
         <p className="flex justify-between">
           <span className="text-md font-semibold">Total</span>
-          <span className="font-bold">${TotalPrice(context.cartProducts)}</span>
+          <span className="font-bold">
+            $
+            {context.cartProducts.reduce(
+              (sum, item) => sum + Number(item.price),
+              0,
+            )}
+          </span>
         </p>
       </div>
       <hr className="h-px my-2 bg-gray-200 border-0 dark:bg-gray-700" />
       {context.signOut ? (
-        <NavLink to={"sign-in"} className="flex justify-center p-4">
+        <Link href="/sign-in" className="flex justify-center p-4">
           <button className="bg-black text-md text-white rounded-md w-full h-11">
             Please Login
           </button>
-        </NavLink>
+        </Link>
       ) : (
         <div className="relative group flex flex-col py-3.5 px-2">
-          {/* TOOLTIP: Solo si el carrito está vacío */}
           {context.cartProducts.length === 0 && (
             <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-30">
               El carrito está vacío
             </span>
           )}
 
-          <NavLink
-            to={"/my-orders/last"}
-            className={`flex justify-center w-full ${(context.cartProducts.length === 0 || loading) ? "pointer-events-none" : ""}`}
+          <Link
+            href="/my-orders/last"
+            className={`flex justify-center w-full ${context.cartProducts.length === 0 || loading ? "pointer-events-none" : ""}`}
           >
             <button
               disabled={context.cartProducts.length === 0 || loading}
               onClick={() => {
                 void HandleCheckout();
               }}
-              /* Estilos de tu botón original + el estado disabled */
               className={`text-md rounded-md w-full h-11 transition-all ${
-                (context.cartProducts.length === 0 || loading)
+                context.cartProducts.length === 0 || loading
                   ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                   : "bg-black text-white hover:bg-gray-900"
               }`}
             >
               {loading ? (
                 <div className="flex flex-col items-center justify-center leading-tight">
-                  {/* Tu SVG de Spinner (mantenlo igual) */}
                   <svg
                     className="animate-spin h-5 w-5 text-white mb-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
                     <circle
                       className="opacity-25"
@@ -147,7 +153,7 @@ console.log(loading ,'loading ')
                 <span className="text-md font-medium">Checkout</span>
               )}
             </button>
-          </NavLink>
+          </Link>
         </div>
       )}
     </aside>

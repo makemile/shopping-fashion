@@ -1,3 +1,4 @@
+"use client";
 import React, { useContext } from "react";
 import { useForm } from "react-hook-form";
 import "../../App.css";
@@ -16,7 +17,12 @@ export const MyAccount = () => {
   } = useForm({
     shouldUnregister: true,
   });
-  const date = JSON.parse(localStorage.getItem("account") ?? "false");
+  const rawAccount =
+    typeof window !== "undefined"
+      ? (localStorage.getItem("account") ?? "{}")
+      : "{}";
+  const date = JSON.parse(rawAccount);
+
   if (!context) return null;
   const onSubmit = (data: any) => {
     localStorage.setItem("account", JSON.stringify(data));
@@ -35,7 +41,7 @@ export const MyAccount = () => {
           <div className="mt-2">
             <InputForm
               label="name"
-              type="name"
+              type="text"
               id="name"
               defaultValue={date.name}
               {...register("name", { required: "name is required" })}

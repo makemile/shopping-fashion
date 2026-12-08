@@ -1,13 +1,12 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-export const NavItem = ({ to, children, activeStyle }:any) => {
+export const NavItem = ({ to, children, activeStyle }: any) => {
+  const pathname = usePathname();
+  const isActive = pathname === to;
   return (
-    <NavLink
-      to={to}
-      className={({ isActive }) => (isActive ? activeStyle : undefined)}
-    >
+    <Link href={to} className={isActive ? activeStyle : undefined}>
       {children}
-    </NavLink>
+    </Link>
   );
 };
