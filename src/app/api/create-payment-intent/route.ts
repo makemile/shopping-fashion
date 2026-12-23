@@ -1,14 +1,6 @@
+import { CheckoutItem } from "@app-types/dataTypes";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-
-
-
-interface CheckoutItem {
-  title: string;
-  price: number;
-  quantity?: number;
-  images?: string;
-}
 
 export async function POST(request: Request) {
   try {
@@ -28,7 +20,7 @@ export async function POST(request: Request) {
           currency: "usd",
           product_data: {
             name: product.title,
-            images: product.images ? [product.images] : [],
+            image: product.images ?? "",
           },
           unit_amount: Math.round(product.price * 100),
         },

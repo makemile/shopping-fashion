@@ -13,7 +13,7 @@ export const FALLBACK_PRODUCTS: Data[] = [
       title: "Clothes",
       image: "https://picsum.photos",
     },
-    images: undefined
+    images: ""
   },
   {
     id: 2,
@@ -26,7 +26,7 @@ export const FALLBACK_PRODUCTS: Data[] = [
       title: "Shoes",
       image: "https://picsum.photos",
     },
-    images: undefined
+    images: ""
   },
   {
     id: 3,
@@ -39,7 +39,7 @@ export const FALLBACK_PRODUCTS: Data[] = [
       title: "Electronics",
       image: "https://picsum.photos",
     },
-    images: undefined
+    images: ""
   },
 ];
 

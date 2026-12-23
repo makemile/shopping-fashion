@@ -49,3 +49,10 @@ export interface SignInFormValues {
   email?: string;
   password?: string;
 }
+
+export interface CheckoutItem {
+  title: string;
+  price: number;
+  quantity?: number;
+  images?: string;
+}
