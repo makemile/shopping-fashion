@@ -1,6 +1,4 @@
-import React, { ReactNode } from "react";
-import { Product } from "@dataTypes";
-
+import { Data, Product } from "./dataTypes";
 
 interface ProductsContextType {
   products: Product[];
@@ -15,14 +13,20 @@ export interface ContextType {
   openProductDetail: () => void;
   CloseProductDetail: () => void;
   isProductDetailOpen: boolean;
-  productToShow: any; 
+  productToShow: any;
   setProductToShow: React.Dispatch<React.SetStateAction<any>>;
   cartProducts: Product[];
   setCartProducts: React.Dispatch<React.SetStateAction<Product[]>>;
   isCheckoutSideMenuOpen: boolean;
   openCheckoutSideMenu: () => void;
   CloseCheckoutSideMenu: () => void;
-  order: Product[];
+  order: Array<{
+    date: string;
+    product: Data[];
+    totalProducts: number;
+    totalPrice: number;
+  }>;
+
   setOrder: React.Dispatch<React.SetStateAction<any[]>>;
   data: Data[];
   loading: boolean;

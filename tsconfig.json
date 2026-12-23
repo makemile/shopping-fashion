@@ -32,7 +32,7 @@
       "@utils/*": ["./src/utils/*"],
       "@svg/*": ["./src/components/svg/*"],
       "@ui/*": ["./src/components/ui/*"],
-      "@app-types/*": ["./src/app-types/*"],
+      "@app-types/*": ["./src/types/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@images/*": ["./src/images/*"],
       "@context/*": ["./src/context/*"],

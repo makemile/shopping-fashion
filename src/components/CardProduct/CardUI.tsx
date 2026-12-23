@@ -5,7 +5,7 @@ import { FavoriteProduct } from "@components/svg/FavoriteProduct";
 import { PlusCircle } from "@components/svg/PlusCircle";
 import { Button } from "@components/ui/Button";
 import { ShoppingCartContext } from "@context/index";
-import { CardUIProps, Product } from "@app-types/dataTypes";
+import { CardUIProps, Product } from "../../types/dataTypes";
 
 export const CardUI: React.FC<CardUIProps> = ({
   title,

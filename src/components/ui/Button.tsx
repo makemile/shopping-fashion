@@ -1,5 +1,5 @@
 import React from "react";
-import { ButtonProps } from "@app-types/ButtonProps";
+import { ButtonProps } from "../../types/ButtonProps";
 
 export const Button: React.FC<ButtonProps> = ({
   onClick,

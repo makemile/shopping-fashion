@@ -1,16 +1,17 @@
 "use client";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { Layout } from "@components/Layout";
 import { InputForm } from "@components/ui/InputForm";
 import { ShoppingCartContext } from "@context/index";
 import { Button } from "@components/ui/Button";
+import { SignInFormValues } from "@app-types/dataTypes";
 
 export const SignIn = () => {
   const router = useRouter();
   const context = useContext(ShoppingCartContext);
   const [view, setView] = useState("user-info");
+  const [formValues, setFormValues] = useState<SignInFormValues>({});
 
   const {
     register,
@@ -18,13 +19,12 @@ export const SignIn = () => {
     formState: { errors },
   } = useForm();
 
-  if (!context) return null;
+  useEffect(() => {
+    const account = localStorage.getItem("account") ?? "{}";
+    setFormValues(JSON.parse(account));
+  }, []);
 
-  const account =
-    typeof window !== "undefined"
-      ? (localStorage.getItem("account") ?? "{}")
-      : "{}";
-  const formValues = JSON.parse(account);
+  if (!context) return null;
 
   const isAccountLocalStorage = Object.keys(formValues).length === 0;
   const isAccountLocalState = context.account
@@ -156,7 +156,7 @@ export const SignIn = () => {
           <Button
             type="button"
             onClick={() => setView("create-user-info")}
-            disabled={!isUserAccount}
+            disabled={isUserAccount}
             className="justify-center"
           >
             Sign up
@@ -169,5 +169,5 @@ export const SignIn = () => {
   const renderView = () =>
     view === "create-user-info" ? renderCreateUserInfo() : renderLogin();
 
-  return <Layout>{renderView()}</Layout>;
+  return <>{renderView()}</>;
 };

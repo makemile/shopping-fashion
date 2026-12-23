@@ -2,9 +2,9 @@
 import React, { useState, useEffect, useMemo, ReactNode } from "react";
 import { useDebounce } from "@hooks/index";
 import { initializeLocalStorage } from "@utils/localStorageUtils";
-import { ContextType } from "@app-types/context";
+import { ContextType } from "../types/context";
 import { fetchProducts } from "@components/service/apiService";
-import { Data, Product } from "@app-types/dataTypes";
+import { Data, Product } from "../types/dataTypes";
 
 export const ShoppingCartContext = React.createContext<ContextType | undefined>(
   undefined,
@@ -46,22 +46,6 @@ export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
       setFilterItem(data);
     }
   }, [data, debouncedSearch]);
-
-  useEffect(() => {
-    async function fetchAPI() {
-      setLoading(true);
-      try {
-        const response = await fetchProducts();
-        setData(response);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        console.info("finally");
-        setLoading(false);
-      }
-    }
-    void fetchAPI();
-  }, []);
 
   const openProductDetail = () => setIsProductDetailOpen(true);
   const CloseProductDetail = () => setIsProductDetailOpen(false);
@@ -120,3 +104,5 @@ export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
     </ShoppingCartContext.Provider>
   );
 };
+
+export type { ContextType };

@@ -1,5 +1,5 @@
 import React from "react";
-import { IconProps } from "../../app-types/context";
+import { IconProps } from "../../types/context";
 
 export const CloseCircle = ({ fillColor }: IconProps) => {
   return (

@@ -1,5 +1,5 @@
 import React from "react";
-import { Sekeleton } from "@app-types/dataTypes";
+import { Sekeleton } from "../types/dataTypes";
 
 export const CardSkeleton = ({}: Sekeleton) => {
   return (

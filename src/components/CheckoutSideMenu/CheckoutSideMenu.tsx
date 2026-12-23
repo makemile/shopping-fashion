@@ -3,7 +3,7 @@ import { useState, useContext } from "react";
 import "./styles.css";
 import Link from "next/link";
 import { ShoppingCartContext } from "@context/index";
-import { OrderCard } from "@components/OrderCard";
+import { OrderCard } from "@components/OrderCard/OrderCard";
 import { CloseCircle } from "@components/svg/CloseCircle";
 
 export const CheckoutSideMenu = () => {
@@ -21,9 +21,8 @@ export const CheckoutSideMenu = () => {
 
   const HandleCheckout = async () => {
     setLoading(true);
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
     try {
-      const response = await fetch(`${API_URL}/create-payment-intent`, {
+      const response = await fetch("/api/create-payment-intent", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -33,6 +32,7 @@ export const CheckoutSideMenu = () => {
             id: p?.id,
             title: p?.title,
             price: p?.price,
+            images: p?.images?.[0],
             quantity: 1,
           })),
         }),
@@ -41,10 +41,14 @@ export const CheckoutSideMenu = () => {
       const data = await response.json();
 
       if (data.url) {
+        localStorage.setItem(
+          "pending_order",
+          JSON.stringify(context.cartProducts),
+        );
         window.location.href = data.url;
       }
     } catch (error) {
-      console.error("Error al procesar el pago:", error);
+      console.warn("Error al procesar el pago:", error);
       setLoading(false);
     }
   };

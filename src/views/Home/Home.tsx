@@ -1,40 +1,50 @@
 "use client";
-import { useContext } from "react";
-import { useParams } from "next/navigation";
+import { useContext, useEffect } from "react";
 import "../../App.css";
 import { CardUI } from "@components/CardProduct/CardUI";
-import { Layout } from "@components/Layout";
-import { ProductDetail } from "@components/ProductDetail";
+import { ProductDetail } from "@components/ProductDetail/ProductDetail";
 import { ShoppingCartContext } from "@context/index";
 import { InputForm } from "@components/ui/InputForm";
 import { CardSkeleton } from "@helper/Skeleton";
+import { HomeProps } from "@app-types/dataTypes";
 
-export const Home = () => {
+export const Home = ({
+  initialProducts = [],
+  category,
+}: Readonly<HomeProps>) => {
   const context = useContext(ShoppingCartContext);
-  if (!context) return null;
 
-  const params = useParams();
-  const category =
-    typeof params?.category === "string" ? params.category : undefined;
+  useEffect(() => {
+    if (context && initialProducts.length > 0 && context.data.length === 0) {
+      context.setData(initialProducts);
+    }
+  }, [initialProducts, context]);
+
+  if (!context) return null;
 
   const showProduct = (productDetail: any) => {
     context.openProductDetail();
     context.setProductToShow(productDetail);
   };
 
+  const products =
+    context.filterItem.length > 0 || context.debouncedSearch.length > 0
+      ? context.filterItem
+      : initialProducts;
+
   const renderView = () => {
-    if (context.loading) {
+    if (context.loading && initialProducts.length === 0) {
       return [...Array(6)].map((_, index) => (
         <CardSkeleton key={`skeleton-${index}`} />
       ));
     }
     if (category !== undefined) {
-      const filtered = context.filterItem?.filter((item) =>
+      const filtered = products?.filter((item) =>
         item.category.name.toLowerCase().includes(category.toLowerCase()),
       );
 
       if (filtered?.length) {
-               return filtered.map((item) => (
+        return filtered.map((item) => (
           <CardUI
             key={item.id}
             id={item.id}
@@ -46,28 +56,27 @@ export const Home = () => {
             item={item}
           />
         ));
-
       } else {
         return <div>There are nothing to see</div>;
       }
     } else {
-      return context.filterItem?.map((item) => (
-         <CardUI
-            key={item.id}
-            id={item.id}
-            title={item.title}
-            images={item.images?.[0] ?? ""}
-            category={item.category?.name ?? "General"}
-            price={item.price}
-            showProduct={showProduct}
-            item={item}
-          />
+      return products?.map((item) => (
+        <CardUI
+          key={item.id}
+          id={item.id}
+          title={item.title}
+          images={item.images?.[0] ?? ""}
+          category={item.category?.name ?? "General"}
+          price={item.price}
+          showProduct={showProduct}
+          item={item}
+        />
       ));
     }
   };
 
   return (
-    <Layout>
+    <>
       <div className="gap-4">
         <InputForm
           type="search"
@@ -85,6 +94,6 @@ export const Home = () => {
         </div>
         <ProductDetail />
       </>
-    </Layout>
+    </>
   );
 };

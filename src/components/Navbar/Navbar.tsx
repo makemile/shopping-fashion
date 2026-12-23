@@ -147,7 +147,7 @@ export const Navbar = () => {
           <NavLinks />
         </div>
         <div className="md:hidden">
-          <button onClick={toggleNavbar}>
+          <Button onClick={toggleNavbar} type="button">
             {isOpen ? (
               <Button>
                 <CloseCircle />
@@ -155,7 +155,7 @@ export const Navbar = () => {
             ) : (
               <BurgerNav />
             )}
-          </button>
+          </Button>
         </div>
       </nav>
       {isOpen && (
