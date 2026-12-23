@@ -4,7 +4,7 @@ import "../index.css";
 import "../App.css";
 import { ShoppingCartProvider } from "@context/ShoppingCartProvider";
 import { Header } from "@components/Header/Header";
-import { CheckoutSideMenu } from "@components/CheckoutSideMenu/CheckoutSideMenu";
+import { LazyCheckoutSideMenu } from "@components/CheckoutSideMenu/LazyCheckoutSideMenu";
 
 export const metadata: Metadata = {
   title: "Shopping Fashion",
@@ -21,10 +21,10 @@ export default function RootLayout({
       <body>
         <ShoppingCartProvider>
           <Header />
-           <main className="flex flex-col mt-16 items-center gap-9">
+          <main className="flex flex-col mt-16 items-center gap-9">
             {children}
           </main>
-          <CheckoutSideMenu />
+          <LazyCheckoutSideMenu />
         </ShoppingCartProvider>
       </body>
     </html>

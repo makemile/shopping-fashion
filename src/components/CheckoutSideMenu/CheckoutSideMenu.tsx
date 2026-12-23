@@ -99,11 +99,14 @@ export const CheckoutSideMenu = () => {
       </div>
       <hr className="h-px my-2 bg-gray-200 border-0 dark:bg-gray-700" />
       {context.signOut ? (
-        <Link href="/sign-in" className="flex justify-center p-4">
-          <button className="bg-black text-md text-white rounded-md w-full h-11">
+        <div className="flex justify-center p-4">
+          <Link
+            href="/sign-in"
+            className="bg-black text-md text-white rounded-md w-full h-11 flex items-center justify-center"
+          >
             Please Login
-          </button>
-        </Link>
+          </Link>
+        </div>
       ) : (
         <div className="relative group flex flex-col py-3.5 px-2">
           {context.cartProducts.length === 0 && (
@@ -112,53 +115,49 @@ export const CheckoutSideMenu = () => {
             </span>
           )}
 
-          <Link
-            href="/my-orders/last"
-            className={`flex justify-center w-full ${context.cartProducts.length === 0 || loading ? "pointer-events-none" : ""}`}
+          <button
+            type="button"
+            disabled={context.cartProducts.length === 0 || loading}
+            onClick={() => {
+              void HandleCheckout();
+            }}
+            className={`text-md rounded-md w-full h-11 transition-all ${
+              context.cartProducts.length === 0 || loading
+                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                : "bg-black text-white hover:bg-gray-900 cursor-pointer"
+            }`}
           >
-            <button
-              disabled={context.cartProducts.length === 0 || loading}
-              onClick={() => {
-                void HandleCheckout();
-              }}
-              className={`text-md rounded-md w-full h-11 transition-all ${
-                context.cartProducts.length === 0 || loading
-                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                  : "bg-black text-white hover:bg-gray-900"
-              }`}
-            >
-              {loading ? (
-                <div className="flex flex-col items-center justify-center leading-tight">
-                  <svg
-                    className="animate-spin h-5 w-5 text-white mb-1"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    ></circle>
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
-                  <span className="text-[8px] font-bold">
-                    El servidor está despertando, espera unos segundos...
-                  </span>
-                </div>
-              ) : (
-                <span className="text-md font-medium">Checkout</span>
-              )}
-            </button>
-          </Link>
+            {loading ? (
+              <div className="flex flex-col items-center justify-center leading-tight">
+                <svg
+                  className="animate-spin h-5 w-5 text-white mb-1"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  ></circle>
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  ></path>
+                </svg>
+                <span className="text-[8px] font-bold">
+                  Procesando pago en Stripe...
+                </span>
+              </div>
+            ) : (
+              <span className="text-md font-medium">Checkout</span>
+            )}
+          </button>
         </div>
       )}
     </aside>

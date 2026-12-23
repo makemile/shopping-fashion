@@ -1,12 +1,21 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useContext, useEffect } from "react";
 import "../../App.css";
 import { CardUI } from "@components/CardProduct/CardUI";
-import { ProductDetail } from "@components/ProductDetail/ProductDetail";
 import { InputForm } from "@components/ui/InputForm";
 import { CardSkeleton } from "@helper/Skeleton";
 import { HomeProps } from "@app-types/dataTypes";
 import { ShoppingCartContext } from "@context/ShoppingCartContext";
+
+
+const ProductDetail = dynamic(
+  () =>
+    import("@components/ProductDetail/ProductDetail").then(
+      (mod) => mod.ProductDetail,
+    ),
+  { ssr: false },
+);
 
 export const Home = ({
   initialProducts = [],
@@ -92,7 +101,7 @@ export const Home = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7 w-auto max-w-screen-lg lg:grid-cols-3 items-center">
           {renderView()}
         </div>
-        <ProductDetail />
+        {context.isProductDetailOpen && <ProductDetail />}
       </>
     </>
   );
