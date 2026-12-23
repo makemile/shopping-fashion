@@ -1,5 +1,5 @@
 export interface Data {
-  images: any;
+  images: string;
   category: {
     title: string;
     id: number;
