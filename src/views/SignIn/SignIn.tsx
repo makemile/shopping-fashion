@@ -3,9 +3,10 @@ import React, { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { InputForm } from "@components/ui/InputForm";
-import { ShoppingCartContext } from "@context/index";
+
 import { Button } from "@components/ui/Button";
 import { SignInFormValues } from "@app-types/dataTypes";
+import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 export const SignIn = () => {
   const router = useRouter();

@@ -1,8 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { Navbar } from ".";
-import { ShoppingCartContext } from "@context/index";
+import { Navbar } from "./Navbar";
+import { ShoppingCartContext } from "../../context/ShoppingCartContext";
+
+
+
+
 
 const renderNavbar = ({
   signOut = false,
@@ -19,9 +22,7 @@ const renderNavbar = ({
         } as any
       }
     >
-      <MemoryRouter>
-        <Navbar />
-      </MemoryRouter>
+      <Navbar />
     </ShoppingCartContext.Provider>,
   );
 };

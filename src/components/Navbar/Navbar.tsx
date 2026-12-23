@@ -2,11 +2,12 @@
 import { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingCartContext } from "@context/index";
+
 import { ShoppingBag } from "@components/svg/ShoppingBag";
 import { BurgerNav } from "@components/svg/BurgerNav";
 import { Button } from "@components/ui/Button";
 import { CloseCircle } from "@components/svg/CloseCircle";
+import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 const NavLinks = () => {
   const context = useContext(ShoppingCartContext);

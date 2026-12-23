@@ -3,10 +3,10 @@ import { useContext, useEffect } from "react";
 import "../../App.css";
 import { CardUI } from "@components/CardProduct/CardUI";
 import { ProductDetail } from "@components/ProductDetail/ProductDetail";
-import { ShoppingCartContext } from "@context/index";
 import { InputForm } from "@components/ui/InputForm";
 import { CardSkeleton } from "@helper/Skeleton";
 import { HomeProps } from "@app-types/dataTypes";
+import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 export const Home = ({
   initialProducts = [],

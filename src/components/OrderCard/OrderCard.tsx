@@ -28,6 +28,7 @@ export const OrderCard = ({
             type="button"
             onClick={() => HandleDelete(id)}
             className="cursor-pointer"
+            aria-label={`Eliminar ${title}`}
           >
             <CloseCircle className="text-xl" fillColor="white" />
           </button>

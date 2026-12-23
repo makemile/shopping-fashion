@@ -1,8 +1,9 @@
 "use client";
 import { useContext } from "react";
-import { ShoppingCartContext } from "@context/index";
+
 import Link from "next/link";
 import { OrderCard } from "@components/OrderCard/OrderCard";
+import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 
 export const MyOrders = () => {

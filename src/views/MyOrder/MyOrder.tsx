@@ -1,11 +1,11 @@
 "use client";
 import { useContext, useEffect } from "react";
 import { ArrowLeft } from "@components/svg/ArrowLeft";
-import { ShoppingCartContext } from "@context/index";
 
 import Link from "next/link";
 import { OrdersCardProps } from "@app-types/dataTypes";
 import { OrderCard } from "@components/OrderCard/OrderCard";
+import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 
 export const MyOrder = ({

@@ -1,26 +1,35 @@
-"use client";
-import { useContext } from "react";
-import { ShoppingCartContext } from "@context/index";
+import React from "react";
+import { currentDate } from "@utils/index";
+import { Calendar } from "@components/svg/Calendar";
+import { ShoppingBag } from "@components/svg/ShoppingBag";
+import { OrdersCardProps } from "@app-types/dataTypes";
 
-import Link from "next/link";
-import { OrderCard } from "@components/OrderCard/OrderCard";
-
-export const MyOrders = () => {
-  const context = useContext(ShoppingCartContext);
-  if (!context) return null;
-
+export const MyOrders = ({
+  count,
+  price,
+  title,
+}: Readonly<OrdersCardProps>) => {
   return (
-    <>
-      <h6>Consulta tus pedidos recientes y su estado.</h6>
-      {context.order?.map((order: any, index: number) => (
-        <Link key={index} href={`/my-orders/${index}`}>
-          <OrderCard
-            count={order.totalProducts}
-            price={order.totalPrice}
-            title={order.product?.[0]?.title ?? "Pedido"}
-          />
-        </Link>
-      ))}
-    </>
+    <div className="flex items-center px-12 py-3 border justify-center border-grey rounded-lg w-full h-auto">
+      <div className="flex justify-between w-full h-auto">
+        <div className="flex flex-col items-start gap-1">
+          <span className="font-light flex gap-1">Orden #8821</span>
+          <span className="font-light flex gap-1">
+            <Calendar fillcolor="transparent" />
+            {currentDate()}
+          </span>
+          <span className="font-light flex gap-1">
+            <ShoppingBag fillColor="white" />
+            {count}
+          </span>
+          <span className="font-light flex gap-1">{title}</span>
+          <span className="font-medium text-lg">Subtotal ${price}</span>
+          <span className="font-light flex gap-1">
+            Método: Tarjeta de Crédito (Stripe)
+          </span>
+        </div>
+        <span className="font-medium text-lg">Confirmado</span>
+      </div>
+    </div>
   );
 };

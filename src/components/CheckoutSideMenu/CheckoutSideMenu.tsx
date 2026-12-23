@@ -2,9 +2,10 @@
 import { useState, useContext } from "react";
 import "./styles.css";
 import Link from "next/link";
-import { ShoppingCartContext } from "@context/index";
+
 import { OrderCard } from "@components/OrderCard/OrderCard";
 import { CloseCircle } from "@components/svg/CloseCircle";
+import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 export const CheckoutSideMenu = () => {
   const context = useContext(ShoppingCartContext);

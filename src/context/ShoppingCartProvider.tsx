@@ -3,12 +3,10 @@ import React, { useState, useEffect, useMemo, ReactNode } from "react";
 import { useDebounce } from "@hooks/index";
 import { initializeLocalStorage } from "@utils/localStorageUtils";
 import { ContextType } from "../types/context";
-import { fetchProducts } from "@components/service/apiService";
 import { Data, Product } from "../types/dataTypes";
+import { ShoppingCartContext } from "./ShoppingCartContext";
 
-export const ShoppingCartContext = React.createContext<ContextType | undefined>(
-  undefined,
-);
+
 
 export const ShoppingCartProvider: React.FC<{ children: ReactNode }> = ({
   children,

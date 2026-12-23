@@ -1,8 +1,9 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ProductDetail } from ".";
-import { ShoppingCartContext } from "@context/index";
+import { ProductDetail } from "./ProductDetail";
+import { ShoppingCartContext } from "../../context/ShoppingCartContext";
+
 
 describe("ProductDetail", () => {
   const mockProduct = {

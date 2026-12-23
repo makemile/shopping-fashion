@@ -2,9 +2,9 @@
 import React, { useContext } from "react";
 import { useForm } from "react-hook-form";
 import "../../App.css";
-import { ShoppingCartContext } from "@context/index";
 import { Button } from "@components/ui/Button";
 import { InputForm } from "@components/ui/InputForm";
+import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 export const MyAccount = () => {
   const context = useContext(ShoppingCartContext);
