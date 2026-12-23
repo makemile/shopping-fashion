@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+
 
 interface CheckoutItem {
   title: string;
@@ -12,6 +12,7 @@ interface CheckoutItem {
 
 export async function POST(request: Request) {
   try {
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
     const { items }: { items?: CheckoutItem[] } = await request.json();
 
     if (!items || items.length === 0) {
