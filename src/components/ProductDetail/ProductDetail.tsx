@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
-import './styles.css';
+import "./styles.css";
 import { ArrowLeft } from "@components/svg/ArrowLeft";
 import { ShoppingCartContext } from "@context/ShoppingCartContext";
+import { SafeImage } from "@components/ui/SafeImage";
 
 export const ProductDetail = () => {
   const context = useContext(ShoppingCartContext);
@@ -10,7 +11,7 @@ export const ProductDetail = () => {
     <aside
       className={`${
         context.isProductDetailOpen ? "flex" : "hidden"
-      } max-w-2xl min-w-64 items-center md:items-start flex-col fixed top-32 border rounded-lg bg-white place-content-evenly gap-4 py-4 `}
+      } w-[70%] md:w-[40%] min-w-[200px] z-40 items-center md:items-start flex-col fixed top-32 border rounded-lg bg-white place-content-evenly gap-4 py-4`}
     >
       <div className="flex justify-start items-center px-10">
         <button
@@ -24,10 +25,13 @@ export const ProductDetail = () => {
       <div className="content-detail">
         <figure className="flex grid-flow-col place-content-evenly">
           {context.productToShow.images && (
-            <img
-              className="w-auto md:w-90 h-80  rounded-lg cursor-zoom-in transition-transform duration-300 hover:scale-110"
-              src={context.productToShow.images?.[0] ?? ""}
+            <SafeImage
+              src={context.productToShow.images?.[0]}
               alt={context.productToShow.title}
+              width={280}
+              height={280}
+              className="h-full rounded-lg object-cover"
+              preload
             />
           )}
 

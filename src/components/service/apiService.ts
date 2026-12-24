@@ -13,7 +13,7 @@ export const FALLBACK_PRODUCTS: Data[] = [
       title: "Clothes",
       image: "https://picsum.photos",
     },
-    images: ""
+    images: ["https://picsum.photos"],
   },
   {
     id: 2,
@@ -26,7 +26,7 @@ export const FALLBACK_PRODUCTS: Data[] = [
       title: "Shoes",
       image: "https://picsum.photos",
     },
-    images: ""
+    images: ["https://picsum.photos"],
   },
   {
     id: 3,
@@ -39,9 +39,37 @@ export const FALLBACK_PRODUCTS: Data[] = [
       title: "Electronics",
       image: "https://picsum.photos",
     },
-    images: ""
+    images: ["https://picsum.photos"],
+  },
+  {
+    id: 4,
+    title: "Silla Nórdica Minimalista",
+    price: 210,
+    description: "Estructura de madera natural con asiento ergonómico.",
+    category: {
+      id: 3,
+      name: "Furnitures",
+      title: "Furnitures",
+      image: "https://picsum.photos",
+    },
+    images: ["https://picsum.photos"],
+  },
+  {
+    id: 5,
+    title: "Mochila Urbana Impermeable",
+    price: 65,
+    description: "Compartimento acolchado para laptop de hasta 16 pulgadas.",
+    category: {
+      id: 5,
+      name: "Miscellaneous",
+      title: "Miscellaneous",
+      image: "https://picsum.photos",
+    },
+    images: ["https://picsum.photos"],
   },
 ];
+
+
 
 export const fetchProducts = async (): Promise<Data[]> => {
   try {

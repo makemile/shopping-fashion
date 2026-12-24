@@ -15,17 +15,27 @@ export async function POST(request: Request) {
     }
 
     const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] =
-      items.map((product) => ({
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: product.title,
-            image: product.images ?? "",
+      items.map((product) => {
+        const validImages: string[] =
+          product.images &&
+          product.images.startsWith("http") &&
+          product.images !== "https://picsum.photos" &&
+          product.images !== "https://picsum.photos"
+            ? [product.images]
+            : [];
+
+        return {
+          price_data: {
+            currency: "usd",
+            product_data: {
+              name: product.title,
+              images: validImages,
+            },
+            unit_amount: Math.round(product.price * 100),
           },
-          unit_amount: Math.round(product.price * 100),
-        },
-        quantity: product.quantity || 1,
-      }));
+          quantity: product.quantity || 1,
+        };
+      });
 
     const origin = request.headers.get("origin") || "http://localhost:3000";
 

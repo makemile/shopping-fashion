@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { defaultImages } from "@images/default";
+import Image from "next/image";
 import { CheckCircle } from "@components/svg/CheckCircle";
 import { FavoriteProduct } from "@components/svg/FavoriteProduct";
 import { PlusCircle } from "@components/svg/PlusCircle";
@@ -8,6 +8,7 @@ import { Button } from "@components/ui/Button";
 import { CardUIProps, Product } from "../../types/dataTypes";
 import { ShoppingCartContext } from "@context/ShoppingCartContext";
 import { useHydrated } from "@hooks/useHydrated";
+import { SafeImage } from "@components/ui/SafeImage";
 
 export const CardUI: React.FC<CardUIProps> = ({
   title,
@@ -19,7 +20,8 @@ export const CardUI: React.FC<CardUIProps> = ({
   id,
 }) => {
   const context = useContext(ShoppingCartContext);
-const isHydrated = useHydrated();
+
+  const isHydrated = useHydrated();
   if (!context) {
     throw new Error("ShoppingCartContext is not available");
   }
@@ -63,7 +65,7 @@ const isHydrated = useHydrated();
           disabled={!isHydrated}
           aria-label={`Ver detalles de ${title}`}
           onClick={() => showProduct(item)}
-          className={`w-full h-full block text-left p-0 border-0 bg-transparent ${
+          className={`relative w-full h-full block text-left p-0 border-0 bg-transparent ${
             isHydrated ? "cursor-pointer" : "cursor-wait"
           }`}
         >
@@ -71,24 +73,13 @@ const isHydrated = useHydrated();
             {title}
           </span>
 
-          <img
-            src={
-              images ||
-              (typeof defaultImages === "string"
-                ? defaultImages
-                : (defaultImages as any)?.src)
-            }
+          <SafeImage
+            src={images}
             alt={title}
-            className="w-full h-auto object-cover rounded-t-lg"
+            fill
+            sizes="(max-width: 768px) 100vw, 300px"
+            className="object-cover rounded-t-lg bg-slate-200"
             referrerPolicy="no-referrer"
-            onError={({ currentTarget }) => {
-              currentTarget.onerror = null;
-              currentTarget.src =
-                typeof defaultImages === "string"
-                  ? defaultImages
-                  : (defaultImages as any)?.src;
-            }}
-            loading="lazy"
           />
         </button>
 
@@ -128,4 +119,3 @@ const isHydrated = useHydrated();
     </div>
   );
 };
-
