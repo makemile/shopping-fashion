@@ -13,7 +13,6 @@ export interface Data {
 }
 
 export interface Product extends Data {
-  images: any;
   count?: number;
 }
 

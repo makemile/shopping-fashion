@@ -1,5 +1,4 @@
 import React, { useContext } from "react";
-import Image from "next/image";
 import { CheckCircle } from "@components/svg/CheckCircle";
 import { FavoriteProduct } from "@components/svg/FavoriteProduct";
 import { PlusCircle } from "@components/svg/PlusCircle";
