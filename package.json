@@ -26,6 +26,9 @@
     "serialize-javascript": "^7.0.4",
     "stripe": "^23.4.0"
   },
+  "overrides": {
+    "semver": "^6.3.1"
+  },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
