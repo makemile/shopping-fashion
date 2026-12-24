@@ -7,6 +7,8 @@ import { InputForm } from "@components/ui/InputForm";
 import { Button } from "@components/ui/Button";
 import { SignInFormValues } from "@app-types/dataTypes";
 import { ShoppingCartContext } from "@context/ShoppingCartContext";
+import { SIGN_IN_RULES } from "@utils/formValidations";
+import { FieldError } from "@components/ui/FieldError";
 
 export const SignIn = () => {
   const router = useRouter();
@@ -14,11 +16,16 @@ export const SignIn = () => {
   const [view, setView] = useState("user-info");
   const [formValues, setFormValues] = useState<SignInFormValues>({});
 
+  const [loginError, setLoginError] = useState<string>("");
+
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
-  } = useForm();
+  } = useForm<SignInFormValues>({
+    mode: "onTouched",
+  });
 
   useEffect(() => {
     const account = localStorage.getItem("account") ?? "{}";
@@ -61,12 +68,13 @@ export const SignIn = () => {
               label="name"
               type="text"
               id="name"
-              {...register("name")}
+              {...register("name", SIGN_IN_RULES.name)}
               placeholder="insert to name"
               className="w-full"
-              required
+              autoComplete="name"
             />
-            {typeof errors?.name?.message === "string" && errors.name.message}
+            <FieldError error={errors.name} />
+
           </div>
 
           <div className="mt-2">
@@ -74,12 +82,13 @@ export const SignIn = () => {
               label="Email address"
               type="text"
               id="email"
-              {...register("email")}
+              {...register("email", SIGN_IN_RULES.email)}
               placeholder="you@example.com"
               className="w-full"
+              autoComplete="email"
               required
             />
-            {typeof errors?.email?.message === "string" && errors.email.message}
+            <FieldError error={errors.email} />
           </div>
 
           <div className="mt-2">
@@ -87,13 +96,13 @@ export const SignIn = () => {
               label="Password"
               type="text"
               id="password"
-              {...register("password")}
+              {...register("password", SIGN_IN_RULES.password)}
               placeholder="••••••••"
               className="w-full"
+              autoComplete="new-password"
               required
             />
-            {typeof errors?.password?.message === "string" &&
-              errors.password.message}
+            <FieldError error={errors.password} />
           </div>
 
           <div className="pt-3">
@@ -107,6 +116,21 @@ export const SignIn = () => {
   };
 
   const renderLogin = () => {
+    const onLoginSubmit = (data: SignInFormValues) => {
+      const savedEmail = formValues.email || context.account?.email;
+      const savedPassword = formValues.password || context.account?.password;
+
+      if (data.email !== savedEmail || data.password !== savedPassword) {
+        setLoginError(
+          "El correo o la contraseña no coinciden con la cuenta registrada.",
+        );
+        return;
+      }
+
+      setLoginError("");
+      handleSignIn();
+    };
+
     return (
       <div className="flex min-h-full flex-col justify-center px-6 py-10 lg:px-8 md:border-2 lg:border-2 rounded-lg gap-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-sm">
@@ -115,36 +139,46 @@ export const SignIn = () => {
           </h2>
         </div>
         <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-          <form className="space-y-3">
+          <form
+            className="space-y-3"
+            onSubmit={handleSubmit(onLoginSubmit)}
+            noValidate
+          >
             <div className="mt-2">
               <InputForm
                 label="Email address"
                 type="email"
-                id="email"
-                defaultValue={formValues.email}
+                id="login-email"
+                {...register("email", SIGN_IN_RULES.email)}
                 placeholder="you@example.com"
                 className="w-full"
+                autoComplete="email"
               />
+              <FieldError error={errors.email} />
             </div>
             <div className="mt-2">
               <InputForm
                 label="Password"
                 type="password"
-                id="password"
-                defaultValue={formValues.password}
+                id="login-password"
+                {...register("password", SIGN_IN_RULES.password)}
                 placeholder="••••••••"
                 className="w-full"
+                autoComplete="current-password"
               />
+              <FieldError error={errors.password} />
             </div>
+
+            <FieldError error={loginError} />
+
             <div className="text-sm flex justify-end">
-              <a className="font-semibold text-black hover:text-slate-400">
+              <span className="font-semibold text-black hover:text-slate-400 cursor-pointer">
                 Forgot password?
-              </a>
+              </span>
             </div>
             <div className="flex justify-center">
               <Button
-                onClick={() => handleSignIn()}
-                type="button"
+                type="submit"
                 disabled={!isUserAccount}
                 className="justify-center"
               >
@@ -156,7 +190,11 @@ export const SignIn = () => {
         <div className="flex justify-center">
           <Button
             type="button"
-            onClick={() => setView("create-user-info")}
+            onClick={() => {
+              setLoginError("");
+              reset();
+              setView("create-user-info");
+            }}
             disabled={isUserAccount}
             className="justify-center"
           >

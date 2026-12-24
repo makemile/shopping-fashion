@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,7 +11,7 @@ import { ShoppingCartContext } from "@context/ShoppingCartContext";
 
 const NavLinks = () => {
   const context = useContext(ShoppingCartContext);
-   const [isClient, setIsClient] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
@@ -30,11 +30,8 @@ const NavLinks = () => {
   const parsedSignOut = JSON.parse(signOut);
   const isUserSignOut = context.signOut || parsedSignOut;
 
-  const account = isClient
-    ? (localStorage.getItem("account") ?? "{}")
-    : "{}";
+  const account = isClient ? (localStorage.getItem("account") ?? "{}") : "{}";
   const formValues = JSON.parse(account);
-
 
   const handleSignOut = () => {
     const stringifiedSignOut = JSON.stringify(true);
@@ -149,13 +146,7 @@ export const Navbar = () => {
         </div>
         <div className="md:hidden">
           <Button onClick={toggleNavbar} type="button">
-            {isOpen ? (
-              <Button>
-                <CloseCircle />
-              </Button>
-            ) : (
-              <BurgerNav />
-            )}
+            <BurgerNav />
           </Button>
         </div>
       </nav>
